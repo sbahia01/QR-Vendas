@@ -3,218 +3,434 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CardápioPix | Seu Negócio Online</title>
+    <title>CardápioPix - Plataforma Completa</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <style>
-        .active-section { display: block !important; }
-        .hidden-section { display: none; }
-        body { background-color: #f8fafc; }
-    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body class="font-sans antialiased">
+<body class="bg-gray-50 text-gray-800 font-sans antialiased h-screen flex flex-col">
 
-    <nav class="bg-white border-b sticky top-0 z-50 p-4 flex justify-between items-center shadow-sm">
-        <h1 class="text-xl font-bold text-emerald-600"><i class="fa-solid fa-qrcode"></i> CardápioPix</h1>
-        <div class="space-x-2">
-            <button onclick="showSection('catalog-section')" class="text-sm font-medium px-3 py-2 rounded-lg bg-emerald-50 text-emerald-700">🛒 Ver Loja</button>
-            <button onclick="showSection('admin-section')" class="text-sm font-medium px-3 py-2 rounded-lg bg-slate-100 text-slate-700"><i class="fa-solid fa-gear"></i> Painel</button>
-        </div>
-    </nav>
-
-    <main class="max-w-md mx-auto pb-24">
-
-        <section id="catalog-section" class="active-section p-4">
-            <div id="business-header" class="text-center mb-6">
-                <h2 id="view-business-name" class="text-2xl font-extrabold text-slate-800">Carregando Loja...</h2>
-                <p id="view-business-category" class="text-sm text-slate-500"></p>
+    <section id="view-auth" class="flex-1 flex items-center justify-center p-4">
+        <div class="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md border border-gray-100">
+            <div class="text-center mb-8">
+                <div class="bg-emerald-600 text-white w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-4 text-2xl"><i class="fa-solid fa-qrcode"></i></div>
+                <h1 class="text-2xl font-black text-gray-900">CardápioPix Admin</h1>
+                <p class="text-sm text-gray-500">Faça login para gerenciar sua loja</p>
             </div>
             
-            <div id="product-grid" class="grid gap-4">
-                </div>
-        </section>
-
-        <section id="admin-section" class="hidden-section p-4 space-y-6">
-            <h2 class="text-xl font-bold border-b pb-2">Configurações do Negócio</h2>
-            <div class="space-y-4 bg-white p-4 rounded-xl shadow-sm">
-                <input id="biz-name" type="text" placeholder="Nome do Negócio" class="w-full p-3 border rounded-lg">
-                <input id="biz-whatsapp" type="text" placeholder="WhatsApp (DDD + Número)" class="w-full p-3 border rounded-lg">
-                <input id="biz-pix" type="text" placeholder="Sua Chave Pix" class="w-full p-3 border rounded-lg">
-                <button onclick="saveBusinessInfo()" class="w-full bg-emerald-600 text-white font-bold py-3 rounded-lg shadow-lg">Salvar Configurações</button>
-            </div>
-
-            <h2 class="text-xl font-bold border-b pb-2">Gerenciar Produtos</h2>
-            <div class="bg-white p-4 rounded-xl shadow-sm space-y-3">
-                <input id="prod-name" type="text" placeholder="Nome do Produto" class="w-full p-2 border rounded-lg">
-                <input id="prod-price" type="number" placeholder="Preço (Ex: 25.50)" class="w-full p-2 border rounded-lg">
-                <button onclick="addProduct()" class="w-full bg-slate-800 text-white py-2 rounded-lg">+ Adicionar ao Cardápio</button>
-            </div>
-            <div id="admin-product-list" class="space-y-2">
-                </div>
-        </section>
-
-        <section id="cart-section" class="hidden-section p-4">
-            <h2 class="text-2xl font-bold mb-4">Seu Pedido</h2>
-            <div id="cart-items" class="bg-white rounded-xl p-4 shadow-sm mb-4"></div>
-            
-            <div class="bg-white p-4 rounded-xl shadow-sm space-y-4">
-                <h3 class="font-bold">Dados para Entrega</h3>
-                <input id="client-name" type="text" placeholder="Seu Nome" class="w-full p-3 border rounded-lg">
-                <input id="client-address" type="text" placeholder="Endereço Completo" class="w-full p-3 border rounded-lg">
+            <div class="space-y-4">
+                <input type="email" id="auth-email" placeholder="Seu E-mail" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none">
+                <input type="password" id="auth-pass" placeholder="Sua Senha" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none">
                 
-                <div class="p-4 bg-emerald-50 rounded-lg border border-emerald-100">
-                    <p class="text-sm font-bold text-emerald-800 mb-2">💰 Pagamento via Pix</p>
-                    <p class="text-xs text-emerald-600 mb-2">Copie a chave e pague no seu banco:</p>
-                    <div class="bg-white p-2 border rounded text-center font-mono text-sm break-all" id="pix-copy-paste"></div>
+                <button onclick="fazerLogin()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-lg transition-colors">Entrar no Painel</button>
+                <div class="text-center text-sm">
+                    <a href="#" class="text-emerald-600 hover:underline">Esqueci minha senha</a>
+                </div>
+            </div>
+            
+            <div class="mt-8 pt-6 border-t border-gray-100 text-center">
+                <p class="text-sm text-gray-500 mb-4">Ainda não tem conta?</p>
+                <button onclick="alert('Sistema de cadastro será ativado na versão com Backend.')" class="w-full bg-gray-900 hover:bg-gray-800 text-white font-bold py-3 rounded-lg">Criar Minha Loja</button>
+            </div>
+            
+            <div class="mt-4 text-center">
+                <button onclick="nav('cliente')" class="text-xs text-gray-400 hover:text-emerald-600 underline">Ir para visão do Cliente (Simulação)</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="view-admin" class="hidden flex-1 flex flex-col h-full overflow-hidden">
+        <header class="bg-gray-900 text-white p-4 flex justify-between items-center shadow-md z-10">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-store text-emerald-400"></i>
+                <span class="font-bold" id="admin-nome-loja">Minha Loja</span>
+            </div>
+            <button onclick="fazerLogout()" class="text-sm text-gray-300 hover:text-white"><i class="fa-solid fa-arrow-right-from-bracket"></i> Sair</button>
+        </header>
+
+        <nav class="bg-white border-b flex overflow-x-auto">
+            <button onclick="abaAdmin('dash')" class="aba-btn flex-1 py-3 px-4 font-semibold text-sm border-b-2 border-emerald-600 text-emerald-600 whitespace-nowrap"><i class="fa-solid fa-chart-pie mr-1"></i> Dashboard</button>
+            <button onclick="abaAdmin('pedidos')" class="aba-btn flex-1 py-3 px-4 font-semibold text-sm border-b-2 border-transparent text-gray-500 whitespace-nowrap"><i class="fa-solid fa-list-check mr-1"></i> Pedidos</button>
+            <button onclick="abaAdmin('produtos')" class="aba-btn flex-1 py-3 px-4 font-semibold text-sm border-b-2 border-transparent text-gray-500 whitespace-nowrap"><i class="fa-solid fa-box mr-1"></i> Cardápio</button>
+            <button onclick="abaAdmin('config')" class="aba-btn flex-1 py-3 px-4 font-semibold text-sm border-b-2 border-transparent text-gray-500 whitespace-nowrap"><i class="fa-solid fa-gear mr-1"></i> Ajustes</button>
+        </nav>
+
+        <div class="flex-1 overflow-y-auto p-4 bg-gray-50 pb-20">
+            
+            <div id="aba-dash" class="aba-content space-y-4">
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                        <p class="text-xs font-bold text-gray-400 uppercase">Faturamento (Hoje)</p>
+                        <p class="text-2xl font-black text-emerald-600 mt-1" id="dash-fat">R$ 0,00</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                        <p class="text-xs font-bold text-gray-400 uppercase">Pedidos (Hoje)</p>
+                        <p class="text-2xl font-black text-gray-800 mt-1" id="dash-ped">0</p>
+                    </div>
+                </div>
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex justify-between items-center">
+                    <div>
+                        <p class="text-xs font-bold text-gray-400 uppercase mb-1">Seu Link Exclusivo</p>
+                        <a href="#" class="text-sm font-medium text-blue-600 break-all">cardapiopix.com/minha-loja</a>
+                    </div>
+                    <button class="bg-gray-100 p-2 rounded text-gray-600"><i class="fa-regular fa-copy"></i></button>
+                </div>
+            </div>
+
+            <div id="aba-pedidos" class="aba-content hidden space-y-4">
+                <h2 class="font-bold text-lg text-gray-800">Gestão de Pedidos</h2>
+                <div id="lista-pedidos" class="space-y-3">
+                    </div>
+            </div>
+
+            <div id="aba-produtos" class="aba-content hidden space-y-6">
+                <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-100">
+                    <h3 class="font-bold mb-4">Novo Produto</h3>
+                    <div class="space-y-3">
+                        <input type="text" id="add-nome" placeholder="Nome do produto" class="w-full p-2 bg-gray-50 border rounded-lg">
+                        <div class="flex gap-2">
+                            <input type="number" id="add-preco" placeholder="R$ 0.00" class="w-1/2 p-2 bg-gray-50 border rounded-lg">
+                            <select id="add-cat" class="w-1/2 p-2 bg-gray-50 border rounded-lg">
+                                <option>Lanches</option><option>Bebidas</option><option>Porções</option>
+                            </select>
+                        </div>
+                        <textarea id="add-desc" placeholder="Descrição dos ingredientes..." class="w-full p-2 bg-gray-50 border rounded-lg h-20"></textarea>
+                        <div class="flex items-center gap-2">
+                            <input type="checkbox" id="add-status" checked class="w-4 h-4 text-emerald-600">
+                            <label class="text-sm text-gray-600">Disponível para venda</label>
+                        </div>
+                        <button onclick="salvarProduto()" class="w-full bg-gray-900 text-white font-bold py-2 rounded-lg">Salvar Produto</button>
+                    </div>
+                </div>
+                <div id="lista-produtos" class="grid gap-3"></div>
+            </div>
+
+            <div id="aba-config" class="aba-content hidden space-y-4">
+                <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 space-y-3">
+                    <h3 class="font-bold border-b pb-2">Dados da Empresa</h3>
+                    <div><label class="text-xs text-gray-500">Nome do Negócio</label><input type="text" id="cfg-nome" class="w-full p-2 border rounded-lg"></div>
+                    <div><label class="text-xs text-gray-500">WhatsApp (Pedidos)</label><input type="text" id="cfg-whats" class="w-full p-2 border rounded-lg"></div>
+                    <div><label class="text-xs text-gray-500">Chave Pix</label><input type="text" id="cfg-pix" class="w-full p-2 border rounded-lg"></div>
+                    <div><label class="text-xs text-gray-500">CNPJ/CPF</label><input type="text" id="cfg-doc" class="w-full p-2 border rounded-lg"></div>
+                    <button onclick="salvarConfig()" class="w-full bg-emerald-600 text-white font-bold py-3 rounded-lg">Atualizar Configurações</button>
+                </div>
+            </div>
+        </div>
+        
+        <button onclick="nav('cliente')" class="fixed bottom-4 right-4 bg-emerald-600 text-white w-14 h-14 rounded-full shadow-lg flex justify-center items-center text-xl z-50">
+            <i class="fa-solid fa-store"></i>
+        </button>
+    </section>
+
+    <section id="view-cliente" class="hidden flex-1 overflow-y-auto pb-24 bg-white relative">
+        
+        <div class="bg-emerald-600 text-white pt-10 pb-16 px-4 rounded-b-[40px] text-center relative shadow-sm">
+            <button onclick="nav('auth')" class="absolute top-4 left-4 text-emerald-100 text-sm"><i class="fa-solid fa-shield-halved"></i> Admin</button>
+            <h1 class="text-3xl font-black mb-1" id="cli-nome-loja">Carregando...</h1>
+            <p class="text-emerald-100 text-sm"><i class="fa-regular fa-clock"></i> Aberto agora • Faça seu pedido</p>
+        </div>
+
+        <div class="flex gap-2 overflow-x-auto px-4 mt-[-20px] pb-2 z-10 relative">
+            <button class="bg-gray-900 text-white px-5 py-2 rounded-full text-sm font-bold shadow-md whitespace-nowrap">Todos</button>
+            <button class="bg-white text-gray-600 px-5 py-2 rounded-full text-sm font-bold shadow-md whitespace-nowrap">Lanches</button>
+            <button class="bg-white text-gray-600 px-5 py-2 rounded-full text-sm font-bold shadow-md whitespace-nowrap">Bebidas</button>
+        </div>
+
+        <div class="p-4 space-y-4" id="cli-produtos">
+            </div>
+
+        <div id="cli-bar-carrinho" class="fixed bottom-0 left-0 right-0 bg-white border-t p-4 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)] flex justify-between items-center z-50 hidden">
+            <div>
+                <p class="text-xs text-gray-500 font-bold uppercase" id="cli-qtd-itens">0 itens</p>
+                <p class="text-xl font-black text-gray-900">R$ <span id="cli-total">0,00</span></p>
+            </div>
+            <button onclick="abrirCheckout()" class="bg-emerald-600 text-white px-6 py-3 rounded-xl font-bold shadow-md flex items-center gap-2">Avançar <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+    </section>
+
+    <div id="modal-checkout" class="fixed inset-0 bg-gray-900/80 z-[60] hidden flex-col justify-end">
+        <div class="bg-white w-full rounded-t-3xl max-h-[90vh] overflow-y-auto flex flex-col relative">
+            <button onclick="fecharCheckout()" class="absolute top-4 right-4 w-8 h-8 bg-gray-100 rounded-full text-gray-500"><i class="fa-solid fa-xmark"></i></button>
+            
+            <div class="p-6 space-y-6">
+                <h2 class="text-2xl font-black text-gray-900">Finalizar Pedido</h2>
+                
+                <div class="bg-gray-50 p-4 rounded-xl border" id="chk-resumo"></div>
+
+                <div class="space-y-3">
+                    <h3 class="font-bold text-gray-700">Seus Dados</h3>
+                    <input type="text" id="chk-nome" placeholder="Nome Completo" class="w-full p-3 bg-white border rounded-xl">
+                    <textarea id="chk-end" placeholder="Endereço (Rua, Número, Bairro, Referência)" class="w-full p-3 bg-white border rounded-xl h-20"></textarea>
+                    <textarea id="chk-obs" placeholder="Observações do pedido (Opcional)" class="w-full p-3 bg-white border rounded-xl"></textarea>
                 </div>
 
-                <button onclick="finishOrder()" class="w-full bg-emerald-600 text-white font-extrabold py-4 rounded-xl text-lg shadow-lg">Confirmar e Enviar Pedido</button>
+                <div class="bg-emerald-50 border border-emerald-200 p-5 rounded-2xl text-center space-y-3">
+                    <p class="font-bold text-emerald-800"><i class="fa-brands fa-pix"></i> Pague via Pix</p>
+                    <div class="bg-white p-3 inline-block rounded-xl shadow-sm"><img id="chk-qr" src="" class="w-32 h-32 mx-auto"></div>
+                    <p class="text-xs text-emerald-600">Copie a chave abaixo:</p>
+                    <p class="bg-white p-2 rounded border font-mono text-xs break-all text-gray-600" id="chk-chave"></p>
+                </div>
+
+                <button onclick="finalizarPedido()" class="w-full bg-emerald-600 text-white font-black py-4 rounded-xl shadow-lg text-lg">ENVIAR PEDIDO</button>
             </div>
-        </section>
-
-    </main>
-
-    <div id="floating-cart" class="fixed bottom-0 left-0 right-0 p-4 bg-white border-t flex justify-between items-center max-w-md mx-auto hidden">
-        <div>
-            <p class="text-xs text-slate-500 uppercase font-bold">Total do Pedido</p>
-            <p class="text-xl font-bold text-slate-800">R$ <span id="cart-total-display">0,00</span></p>
         </div>
-        <button onclick="showSection('cart-section')" class="bg-emerald-600 text-white px-6 py-3 rounded-xl font-bold shadow-md">Ver Carrinho</button>
     </div>
 
     <script>
-        // ESTADO GLOBAL DO APP
-        let business = JSON.parse(localStorage.getItem('pix_biz')) || { name: 'Minha Loja', whatsapp: '', pix: '', category: 'Alimentação' };
-        let products = JSON.parse(localStorage.getItem('pix_products')) || [];
+        // ----------------- BANCO DE DADOS SIMULADO -----------------
+        let db = JSON.parse(localStorage.getItem('sys_cpix')) || {
+            config: { nome: 'Hamburgueria XYZ', whats: '11999999999', pix: '000.000.000-00', doc: '' },
+            produtos: [
+                { id: 1, nome: 'X-Bacon Duplo', desc: 'Pão brioche, 2x burger 150g, muito bacon, queijo prato.', preco: 35.90, cat: 'Lanches', status: true }
+            ],
+            pedidos: [],
+            faturamento: 0
+        };
         let cart = {};
 
-        // INICIALIZAÇÃO
-        function init() {
-            document.getElementById('biz-name').value = business.name;
-            document.getElementById('biz-whatsapp').value = business.whatsapp;
-            document.getElementById('biz-pix').value = business.pix;
-            updateUI();
+        // ----------------- CONTROLADORES DE NAVEGAÇÃO -----------------
+        function nav(tela) {
+            document.getElementById('view-auth').classList.add('hidden');
+            document.getElementById('view-admin').classList.add('hidden');
+            document.getElementById('view-cliente').classList.add('hidden');
+            document.getElementById(`view-${tela}`).classList.remove('hidden');
+            if(tela === 'admin') carregarAdmin();
+            if(tela === 'cliente') carregarCliente();
         }
 
-        // NAVEGAÇÃO ENTRE SEÇÕES
-        function showSection(sectionId) {
-            document.querySelectorAll('section').forEach(s => s.classList.add('hidden-section'));
-            document.querySelectorAll('section').forEach(s => s.classList.remove('active-section'));
-            document.getElementById(sectionId).classList.add('active-section');
-            document.getElementById(sectionId).classList.remove('hidden-section');
-            window.scrollTo(0, 0);
-        }
-
-        // GESTÃO DO NEGÓCIO
-        function saveBusinessInfo() {
-            business.name = document.getElementById('biz-name').value;
-            business.whatsapp = document.getElementById('biz-whatsapp').value;
-            business.pix = document.getElementById('biz-pix').value;
-            localStorage.setItem('pix_biz', JSON.stringify(business));
-            alert('Configurações salvas!');
-            updateUI();
-        }
-
-        // GESTÃO DE PRODUTOS
-        function addProduct() {
-            const name = document.getElementById('prod-name').value;
-            const price = parseFloat(document.getElementById('prod-price').value);
-            if (!name || isNaN(price)) return alert('Preencha os dados do produto');
+        function abaAdmin(aba) {
+            document.querySelectorAll('.aba-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`aba-${aba}`).classList.remove('hidden');
             
-            products.push({ id: Date.now(), name, price });
-            localStorage.setItem('pix_products', JSON.stringify(products));
-            updateUI();
-            document.getElementById('prod-name').value = '';
-            document.getElementById('prod-price').value = '';
+            // Estiliza abas
+            document.querySelectorAll('.aba-btn').forEach(btn => {
+                btn.classList.remove('border-emerald-600', 'text-emerald-600');
+                btn.classList.add('border-transparent', 'text-gray-500');
+            });
+            event.currentTarget.classList.remove('border-transparent', 'text-gray-500');
+            event.currentTarget.classList.add('border-emerald-600', 'text-emerald-600');
         }
 
-        function removeProduct(id) {
-            products = products.filter(p => p.id !== id);
-            localStorage.setItem('pix_products', JSON.stringify(products));
-            updateUI();
+        // ----------------- FUNÇÕES DE AUTENTICAÇÃO (SIMULADA) -----------------
+        function fazerLogin() {
+            const email = document.getElementById('auth-email').value;
+            const pass = document.getElementById('auth-pass').value;
+            if(email && pass) nav('admin'); else alert('Preencha email e senha (qualquer dado para simular).');
+        }
+        function fazerLogout() { nav('auth'); }
+
+        // ----------------- LÓGICA DO ADMIN -----------------
+        function carregarAdmin() {
+            document.getElementById('admin-nome-loja').innerText = db.config.nome;
+            document.getElementById('dash-fat').innerText = `R$ ${db.faturamento.toFixed(2)}`;
+            document.getElementById('dash-ped').innerText = db.pedidos.length;
+            
+            // Carrega Config
+            document.getElementById('cfg-nome').value = db.config.nome;
+            document.getElementById('cfg-whats').value = db.config.whats;
+            document.getElementById('cfg-pix').value = db.config.pix;
+            document.getElementById('cfg-doc').value = db.config.doc;
+
+            renderProdutosAdmin();
+            renderPedidosAdmin();
         }
 
-        // LÓGICA DO CARRINHO
-        function updateCart(id, qty) {
-            cart[id] = (cart[id] || 0) + qty;
-            if (cart[id] <= 0) delete cart[id];
-            updateUI();
+        function salvarConfig() {
+            db.config.nome = document.getElementById('cfg-nome').value;
+            db.config.whats = document.getElementById('cfg-whats').value;
+            db.config.pix = document.getElementById('cfg-pix').value;
+            db.config.doc = document.getElementById('cfg-doc').value;
+            saveDB(); alert('Configurações salvas!'); carregarAdmin();
         }
 
-        // ATUALIZAÇÃO DA INTERFACE
-        function updateUI() {
-            // Header e Admin
-            document.getElementById('view-business-name').innerText = business.name;
-            document.getElementById('pix-copy-paste').innerText = business.pix || 'Chave Pix não configurada';
+        function salvarProduto() {
+            const nome = document.getElementById('add-nome').value;
+            const preco = parseFloat(document.getElementById('add-preco').value);
+            const desc = document.getElementById('add-desc').value;
+            const cat = document.getElementById('add-cat').value;
+            const status = document.getElementById('add-status').checked;
 
-            // Lista no Catálogo
-            const grid = document.getElementById('product-grid');
-            grid.innerHTML = products.map(p => `
-                <div class="bg-white p-4 rounded-xl shadow-sm flex justify-between items-center">
+            if(!nome || !preco) return alert('Nome e Preço obrigatórios.');
+            db.produtos.push({ id: Date.now(), nome, preco, desc, cat, status });
+            saveDB();
+            
+            document.getElementById('add-nome').value = '';
+            document.getElementById('add-preco').value = '';
+            document.getElementById('add-desc').value = '';
+            renderProdutosAdmin();
+        }
+
+        function deletarProduto(id) {
+            db.produtos = db.produtos.filter(p => p.id !== id);
+            saveDB(); renderProdutosAdmin();
+        }
+
+        function atualizarStatusPedido(idStr, novoStatus) {
+            const id = parseInt(idStr);
+            const ped = db.pedidos.find(p => p.id === id);
+            if(ped) { ped.status = novoStatus; saveDB(); renderPedidosAdmin(); }
+        }
+
+        function renderProdutosAdmin() {
+            const lista = document.getElementById('lista-produtos');
+            lista.innerHTML = db.produtos.map(p => `
+                <div class="bg-white p-4 rounded-xl border flex justify-between items-center opacity-${p.status ? '100' : '50'}">
                     <div>
-                        <h4 class="font-bold text-slate-700">${p.name}</h4>
-                        <p class="text-emerald-600 font-bold">R$ ${p.price.toFixed(2)}</p>
+                        <span class="text-xs font-bold text-gray-400 uppercase">${p.cat}</span>
+                        <h4 class="font-bold text-gray-800">${p.nome}</h4>
+                        <p class="text-emerald-600 font-bold">R$ ${p.preco.toFixed(2)}</p>
                     </div>
-                    <div class="flex items-center gap-3">
-                        <button onclick="updateCart(${p.id}, -1)" class="w-8 h-8 rounded-full bg-slate-100">-</button>
-                        <span class="font-bold">${cart[p.id] || 0}</span>
-                        <button onclick="updateCart(${p.id}, 1)" class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-700">+</button>
-                    </div>
+                    <button onclick="deletarProduto(${p.id})" class="bg-red-50 text-red-500 w-10 h-10 rounded-lg"><i class="fa-solid fa-trash"></i></button>
                 </div>
             `).join('');
-
-            // Lista no Admin
-            document.getElementById('admin-product-list').innerHTML = products.map(p => `
-                <div class="flex justify-between bg-slate-50 p-2 rounded border text-sm">
-                    <span>${p.name} - R$ ${p.price.toFixed(2)}</span>
-                    <button onclick="removeProduct(${p.id})" class="text-red-500 px-2">Excluir</button>
-                </div>
-            `).join('');
-
-            // Carrinho e Total
-            let total = 0;
-            let cartHTML = '';
-            for (let id in cart) {
-                const p = products.find(prod => prod.id == id);
-                if (p) {
-                    total += p.price * cart[id];
-                    cartHTML += `<div class="flex justify-between py-2 border-b text-sm">
-                        <span>${cart[id]}x ${p.name}</span>
-                        <span class="font-bold">R$ ${(p.price * cart[id]).toFixed(2)}</span>
-                    </div>`;
-                }
-            }
-            document.getElementById('cart-items').innerHTML = cartHTML || '<p class="text-center text-slate-400">Carrinho vazio</p>';
-            document.getElementById('cart-total-display').innerText = total.toFixed(2);
-            document.getElementById('floating-cart').style.display = total > 0 ? 'flex' : 'none';
         }
 
-        // ENVIO PARA WHATSAPP
-        function finishOrder() {
-            const client = document.getElementById('client-name').value;
-            const address = document.getElementById('client-address').value;
-            if (!client || !address) return alert('Por favor, preencha seus dados para entrega.');
-
-            let msg = `*🛒 NOVO PEDIDO - ${business.name}*\n\n`;
-            msg += `*Cliente:* ${client}\n`;
-            msg += `*Endereço:* ${address}\n\n`;
-            msg += `*ÍTENS DO PEDIDO:*\n`;
-
-            let total = 0;
-            for (let id in cart) {
-                const p = products.find(prod => prod.id == id);
-                msg += `✅ ${cart[id]}x ${p.name} - R$ ${(p.price * cart[id]).toFixed(2)}\n`;
-                total += p.price * cart[id];
-            }
-
-            msg += `\n*💰 TOTAL: R$ ${total.toFixed(2)}*`;
-            msg += `\n\n*Chave Pix para Pagamento:* ${business.pix}`;
+        function renderPedidosAdmin() {
+            const lista = document.getElementById('lista-pedidos');
+            if(db.pedidos.length === 0) { lista.innerHTML = '<p class="text-gray-500 text-sm">Nenhum pedido recebido hoje.</p>'; return; }
             
-            const url = `https://wa.me/${business.whatsapp.replace(/\D/g,'')}?text=${encodeURIComponent(msg)}`;
-            window.open(url, '_blank');
+            lista.innerHTML = [...db.pedidos].reverse().map(p => `
+                <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm space-y-3">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="font-bold text-gray-900"><i class="fa-regular fa-user"></i> ${p.cliente}</p>
+                            <p class="text-xs text-gray-500">${new Date(p.id).toLocaleTimeString()}</p>
+                        </div>
+                        <span class="font-black text-emerald-600">R$ ${p.total.toFixed(2)}</span>
+                    </div>
+                    <div class="bg-gray-50 p-2 rounded text-sm text-gray-600">${p.itens}</div>
+                    <div class="text-sm"><i class="fa-solid fa-location-dot text-red-400"></i> ${p.end}</div>
+                    <div class="pt-2 border-t flex items-center justify-between">
+                        <span class="text-xs font-bold text-gray-500 uppercase">Status do Pedido:</span>
+                        <select onchange="atualizarStatusPedido('${p.id}', this.value)" class="bg-white border rounded p-1 text-sm font-bold text-gray-700 outline-none">
+                            <option value="Recebido" ${p.status === 'Recebido' ? 'selected' : ''}>Recebido</option>
+                            <option value="Em Preparo" ${p.status === 'Em Preparo' ? 'selected' : ''}>Em Preparo</option>
+                            <option value="Saiu" ${p.status === 'Saiu' ? 'selected' : ''}>Saiu para Entrega</option>
+                            <option value="Finalizado" ${p.status === 'Finalizado' ? 'selected' : ''}>Finalizado</option>
+                        </select>
+                    </div>
+                </div>
+            `).join('');
         }
 
-        init();
+        // ----------------- LÓGICA DO CLIENTE -----------------
+        function carregarCliente() {
+            document.getElementById('cli-nome-loja').innerText = db.config.nome;
+            const lista = document.getElementById('cli-produtos');
+            
+            lista.innerHTML = db.produtos.filter(p => p.status).map(p => `
+                <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100">
+                    <div class="flex justify-between">
+                        <div class="pr-4">
+                            <h3 class="font-bold text-gray-900">${p.nome}</h3>
+                            <p class="text-xs text-gray-500 mt-1 line-clamp-2">${p.desc}</p>
+                            <p class="text-emerald-600 font-black mt-2">R$ ${p.preco.toFixed(2).replace('.',',')}</p>
+                        </div>
+                        <div class="w-24 h-24 bg-gray-100 rounded-xl flex items-center justify-center text-gray-300 flex-shrink-0">
+                            <i class="fa-solid fa-image text-2xl"></i>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex justify-end">
+                        <div class="flex items-center gap-3 bg-gray-50 border rounded-lg p-1">
+                            <button onclick="alterarCart(${p.id}, -1)" class="w-8 h-8 flex items-center justify-center text-gray-600 hover:bg-gray-200 rounded">-</button>
+                            <span class="font-bold text-gray-800 min-w-[20px] text-center" id="qtd-${p.id}">${cart[p.id] || 0}</span>
+                            <button onclick="alterarCart(${p.id}, 1)" class="w-8 h-8 flex items-center justify-center bg-emerald-600 text-white rounded">+</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            atualizarBarraCarrinho();
+        }
+
+        function alterarCart(id, qtd) {
+            cart[id] = (cart[id] || 0) + qtd;
+            if(cart[id] <= 0) delete cart[id];
+            
+            const el = document.getElementById(`qtd-${id}`);
+            if(el) el.innerText = cart[id] || 0;
+            atualizarBarraCarrinho();
+        }
+
+        function atualizarBarraCarrinho() {
+            let total = 0; let qtd = 0;
+            for(let id in cart) {
+                const p = db.produtos.find(x => x.id == id);
+                if(p) { total += p.preco * cart[id]; qtd += cart[id]; }
+            }
+            document.getElementById('cli-total').innerText = total.toFixed(2).replace('.',',');
+            document.getElementById('cli-qtd-itens').innerText = `${qtd} itens`;
+            
+            const barra = document.getElementById('cli-bar-carrinho');
+            qtd > 0 ? barra.classList.remove('hidden') : barra.classList.add('hidden');
+            return total;
+        }
+
+        function abrirCheckout() {
+            let total = atualizarBarraCarrinho();
+            if(total === 0) return;
+
+            let html = '';
+            for(let id in cart) {
+                const p = db.produtos.find(x => x.id == id);
+                html += `<div class="flex justify-between text-sm py-1 border-b last:border-0"><span class="text-gray-600">${cart[id]}x ${p.nome}</span><span class="font-bold">R$ ${(p.preco * cart[id]).toFixed(2)}</span></div>`;
+            }
+            html += `<div class="flex justify-between mt-3 text-lg font-black pt-2 border-t"><span>TOTAL</span><span class="text-emerald-600">R$ ${total.toFixed(2)}</span></div>`;
+            
+            document.getElementById('chk-resumo').innerHTML = html;
+            document.getElementById('chk-chave').innerText = db.config.pix;
+            document.getElementById('chk-qr').src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(db.config.pix)}`;
+            
+            document.getElementById('modal-checkout').classList.remove('hidden');
+            document.getElementById('modal-checkout').classList.add('flex');
+        }
+
+        function fecharCheckout() {
+            document.getElementById('modal-checkout').classList.add('hidden');
+            document.getElementById('modal-checkout').classList.remove('flex');
+        }
+
+        function finalizarPedido() {
+            const nome = document.getElementById('chk-nome').value;
+            const end = document.getElementById('chk-end').value;
+            const obs = document.getElementById('chk-obs').value;
+
+            if(!nome || !end) return alert('Por favor, preencha nome e endereço.');
+
+            let itensTxt = '';
+            let msg = `🛒 *NOVO PEDIDO via CardápioPix*\n\n👤 *Cliente:* ${nome}\n📍 *Endereço:* ${end}\n`;
+            if(obs) msg += `📝 *Obs:* ${obs}\n`;
+            msg += `\n*ITENS:*\n`;
+
+            let total = 0;
+            for(let id in cart) {
+                const p = db.produtos.find(x => x.id == id);
+                msg += `▪ ${cart[id]}x ${p.nome} (R$ ${(p.preco * cart[id]).toFixed(2)})\n`;
+                itensTxt += `${cart[id]}x ${p.nome}, `;
+                total += p.preco * cart[id];
+            }
+            msg += `\n💰 *Total a pagar via PIX: R$ ${total.toFixed(2)}*`;
+
+            // Salva pedido no admin
+            db.pedidos.push({
+                id: Date.now(),
+                cliente: nome,
+                end: end,
+                itens: itensTxt.slice(0, -2),
+                total: total,
+                status: 'Recebido'
+            });
+            db.faturamento += total;
+            saveDB();
+
+            // Limpa carrinho e redireciona
+            cart = {};
+            fecharCheckout();
+            carregarCliente();
+            
+            const numeroLimpo = db.config.whats.replace(/\D/g,'');
+            window.open(`https://wa.me/${numeroLimpo}?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function saveDB() { localStorage.setItem('sys_cpix', JSON.stringify(db)); }
     </script>
 </body>
 </html>
